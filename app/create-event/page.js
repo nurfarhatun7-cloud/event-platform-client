@@ -11,8 +11,11 @@ export default function CreateEventPage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const [loading, setLoading] = useState(false);
+  const [tomorrow, setTomorrow] = useState("");
 
-  const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+  useEffect(() => {
+    setTomorrow(new Date(Date.now() + 86400000).toISOString().split("T")[0]);
+  }, []);
 
   useEffect(() => {
     if (!isPending && !session) {
