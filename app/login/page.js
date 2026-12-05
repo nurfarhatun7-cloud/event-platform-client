@@ -28,6 +28,16 @@ export default function LoginPage() {
     router.push("/");
   };
 
+  const handleGithubLogin = async () => {
+    const { error } = await authClient.signIn.social({
+      provider: "github",
+      callbackURL: "/",
+    });
+    if (error) {
+      toast.error(error.message || "GitHub login failed");
+    }
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-base-200 px-4 py-10">
       <div className="card w-full max-w-md bg-base-100 shadow-xl">
@@ -45,6 +55,12 @@ export default function LoginPage() {
 
           <button type="submit" disabled={loading} className="btn btn-primary mt-4">
             {loading ? "Logging in..." : "Login"}
+          </button>
+
+          <div className="divider">or</div>
+
+          <button type="button" onClick={handleGithubLogin} className="btn btn-outline">
+            Continue with GitHub
           </button>
 
           <p className="text-center text-sm mt-2">
